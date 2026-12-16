@@ -25,3 +25,7 @@ vite.config.ts.timestamp-*
 sample.conf
 nginx.conf
 nginx2.conf
+
+../notification.md
+../log.md
+../deploy.md

@@ -1,8 +1,9 @@
 <script lang="ts">
     import { browser } from "$app/env";
-    import Bell from "#lib/assets/Bell.svelte";
     import bell_sound from "#lib/assets/pokopoko.wav";
     import { onMount } from "svelte";
+    import Camera from "@lucide/svelte/icons/camera";
+    import Megaphone from "@lucide/svelte/icons/megaphone"
     type timeT = {
         y: string;
         m: string;
@@ -368,7 +369,7 @@
                     ).showModal();
                 }}
             >
-                <Bell />
+                <Megaphone />
             </button>
         </div>
     </div>
