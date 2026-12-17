@@ -34,8 +34,9 @@ jobs:
       -
         name: turn owner to lowercase
         id: owner
-        env: OWNER=${{ github.repository_owner }}
-        run:
+        env: 
+          OWNER: ${{ github.repository_owner }}
+        run: |
           echo "owner=${echo "$OWNER"| tr '[:upper:]' '[:lower:]'}" >> $GITHUB_OUTPUT
           
       -
