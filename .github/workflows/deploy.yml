@@ -61,8 +61,8 @@ jobs:
           key: ${{secrets.SSH_KEY}}
           port: ${{secrets.PORT}}
           envs: DATABASE_URL, GITHUB_TOKEN, GITHUB_ACTOR
-        script: |
-          echo "VPS connected successfully"
-          echo ${DATABASE_URL}
+          script: |
+            echo "VPS connected successfully"
+            echo ${DATABASE_URL}
 
 
