@@ -15,7 +15,7 @@ jobs:
           SSH_HOST: ${{ secrets.HOST }}
           SSH_PORT: ${{ secrets.PORT }}
         run: |
-          nc -zv -w 5 "$SSH_HOST" "$SSH_PORT"
+          nc -zv -w 5 "$SSH_HOST" 22
       - name: Test SSH Connection
         uses: appleboy/ssh-action@v1
         with:
