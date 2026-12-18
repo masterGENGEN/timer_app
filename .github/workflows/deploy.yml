@@ -62,7 +62,10 @@ jobs:
           port: ${{secrets.PORT}}
           envs: DATABASE_URL, GITHUB_TOKEN, GITHUB_ACTOR
           script: |
-            echo "VPS connected successfully"
-            echo ${DATABASE_URL}
-
+            echo "Preparing dploy x3timer..."
+            echo "$GITHUB_TOKEN" |  sudo docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+            docker pull ghcr.io/${{ steps.owner.outputs.owner }}/x3timer:latest
+            docker stop x3timer || true
+            docker rm x3timer || true
+            docker run -d --name x3timer -e DATABASE_URL="$DATABASE_URL" -p 3000:3000 ghcr.io/${{ steps.owner.outputs.owner }}/x3timer:latest
 
