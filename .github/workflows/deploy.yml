@@ -57,7 +57,7 @@ jobs:
           GITHUB_ACTOR: ${{github.actor}}
         with:
           host: ${{secrets.HOST}}
-          username: ${{secrets.USERNAME}}
+          username: ${{secrets.NAME}}
           key: ${{secrets.SSH_KEY}}
           port: ${{secrets.PORT}}
           # envs: DATABASE_URL, GITHUB_TOKEN, GITHUB_ACTOR
