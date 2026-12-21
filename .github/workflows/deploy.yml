@@ -62,6 +62,7 @@ jobs:
         uses: appleboy/ssh-action@v1
         env:
           DATABASE_URL: ${{secrets.DATABASE_URL}}
+          MIGRATE_DATABASE_URL: ${{secrets.MIGRATE_DATABASE_URL}}
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
           GITHUB_ACTOR: ${{github.actor}}
         with:
@@ -69,7 +70,7 @@ jobs:
           username: ${{secrets.NAME}}
           key: ${{secrets.SSH_KEY}}
           port: ${{secrets.PORT}}
-          envs: DATABASE_URL, GITHUB_TOKEN, GITHUB_ACTOR
+          envs: DATABASE_URL, GITHUB_TOKEN, GITHUB_ACTOR, MIGRATE_DATABASE_URL
           script: |
             set -e
             echo "Preparing dploy x3timer..."
