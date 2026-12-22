@@ -20,6 +20,8 @@ jobs:
             node-version: '22'
       -
         name: Install Dependencies and Build Application
+        env:
+          DATABASE_URL: ${{secrets.DATABASE_URL}}
         run: |
           npm ci
           npm run build
