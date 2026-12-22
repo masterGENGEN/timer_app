@@ -1,6 +1,6 @@
-import { db } from "../db/index.ts";
+import { getDB } from "../db/index.ts";
 import { notifications } from "../db/schema.ts";
-
+const db=getDB()
 const Notifications=() => {
     const api= {
             

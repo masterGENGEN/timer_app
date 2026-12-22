@@ -1,5 +1,8 @@
-
+import { getDB } from "#lib/server/db/index.ts"
+import { notifications } from "#lib/server/db/schema.ts"
 import type { PageServerLoad } from "./$types"
+
+const db=getDB()
 
 export const load: PageServerLoad = async({setHeaders,cookies}) => {
     // const result=await db.select().from(notifications).orderBy(desc(notifications.created_at));

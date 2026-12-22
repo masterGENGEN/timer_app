@@ -6,7 +6,7 @@ export default defineConfig({
   schema: "./src/lib/server/db/schema.ts",
   out: "./drizzle",
   dbCredentials: {
-    url: process.env.DATABASE_URL,
+    url: process.env.MIGRATE_DATABASE_URL,
     ssl: false
   }
 });
