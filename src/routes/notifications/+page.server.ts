@@ -1,7 +1,5 @@
-import { db } from "#lib/server/db/index.ts"
-import { notifications } from "#lib/server/db/schema.ts"
+
 import type { PageServerLoad } from "./$types"
-import { desc } from "drizzle-orm";
 
 export const load: PageServerLoad = async({setHeaders,cookies}) => {
     // const result=await db.select().from(notifications).orderBy(desc(notifications.created_at));

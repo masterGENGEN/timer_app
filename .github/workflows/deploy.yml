@@ -19,11 +19,10 @@ jobs:
         with:
             node-version: '22'
       -
-        name: Install Dependencies
-        run: npm ci
-      -
-        name: Build Application
-        run: npm run build
+        name: Install Dependencies and Build Application
+        run: |
+          npm ci
+          npm run build
       -
         name: Login To GitHub Container Registry
         uses: docker/login-action@v4
