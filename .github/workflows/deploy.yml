@@ -79,7 +79,6 @@ jobs:
             sudo docker pull ghcr.io/${{ steps.owner.outputs.owner }}/x3timer:latest
             
             sudo docker pull ghcr.io/${{ steps.owner.outputs.owner }}/x3timer-migrate:latest
-            sudo docker rm dm || true
             sudo docker run --name dm -e MIGRATE_DATABASE_URL="$MIGRATE_DATABASE_URL" ghcr.io/${{ steps.owner.outputs.owner }}/x3timer-migrate:latest || false
             sudo docker stop x3timer || true
             sudo docker rm x3timer || true
