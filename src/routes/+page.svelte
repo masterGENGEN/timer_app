@@ -4,6 +4,9 @@
     import { onMount } from "svelte";
     import Camera from "@lucide/svelte/icons/camera";
     import Megaphone from "@lucide/svelte/icons/megaphone"
+    import Heart from "@lucide/svelte/icons/heart";
+    import { enhance } from "$app/forms";
+    import LikeBtn from "#lib/components/LikeBtn.svelte";
     type timeT = {
         y: string;
         m: string;
@@ -239,13 +242,17 @@
 
         return `rgb(${rgb.join(", ")})`;
     }
+
+    let {data,form}=$props();
+    let liked=$state(data.alreadyLiked);
 </script>
 
 <div
-    class="max-w-full p-4 w-full h-full border text-white transition-colors duration-1000 rounded-t-md"
+    class="max-w-full p-6 w-full h-full border text-white transition-colors duration-1000 rounded-t-md"
     style={`background-color: ${getSkyColor(dayProgress)}`}
 >
 <!-- <div class="rounded-full text-xl border-purple-800 border border-2 w-12 h-12 flex justify-center items-center box-shadow">❤️</div> -->
+<LikeBtn likesCount={data.likes_count} alreadyLiked={liked} />
 
     <div
         class="text-white-400 w-full h-full m-auto flex flex-col justify-center items-center gap-5"

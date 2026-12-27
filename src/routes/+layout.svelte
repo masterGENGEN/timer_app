@@ -1,6 +1,5 @@
 <script lang="ts">
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import x3icon from "#lib/assets/x3icon.jpg";
 	import type { LayoutProps } from './$types';
     import Bell from '@lucide/svelte/icons/bell';
