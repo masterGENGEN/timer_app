@@ -1,0 +1,9 @@
+<script lang="ts">
+    import Audio from "#lib/components/Audio.svelte";
+    import CountdownTimer from "#lib/components/CountdownTimer.svelte";
+    let audiofunction: Audio
+    
+</script>
+
+<CountdownTimer onBell={audiofunction.audioPlay}/>
+<Audio bind:this={audiofunction}/>
