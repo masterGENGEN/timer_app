@@ -72,7 +72,7 @@
 	</button>
     {#if showAudioParam}
            <label class="p-2 bg-transparent absolute right-0 top-10">
-        <input type="range" min="0" max="1" step="0.01" bind:value={audioStatus.volume}  onchange={()=>{saveAudioVolume()}} />
+        <input type="range" class="accent-purple-800" min="0" max="1" step="0.01" bind:value={audioStatus.volume}  onchange={()=>{saveAudioVolume()}} />
     </label>
     {/if}
  
